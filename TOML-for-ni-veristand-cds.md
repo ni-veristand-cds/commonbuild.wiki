@@ -255,34 +255,8 @@ To define steps to execute during build, include a steps array in the build tabl
 ### Notes
 Most often, this stage will contain one or more of the lvBuild* steps. If there are no steps in `[[build.steps]]`, this stage will not be added to the pipeline.
 
-## Archive
-The archive stage executes immediately after the build stage. During this stage, the output of the build is copied to a more permanent location so it can be consumed later.
-
-### Definition
-To define an archive stage, add an archive table to `build.toml`.
-
-`[archive]`
-
-#### Supported Keys
-Key | Description | Required
--|-|-
-`build_output_dir`| top-level directory containing all build output | **YES**
-`archive_location`| absolute path to location where `build_output_dir` will be copied* | **YES**
-
-*If any __Build__ step contains an `output_libraries` key, only the output libraries will be copied to `archive_location`.
-
-#### Example
-```
-[archive]
-build_output_dir = 'Built'
-archive_location = 'C:\MyCustomDevice'
-```
-
-### Notes
-If any **Build** step contains an `output_libraries` key, an archive stage must exist.
-
 ## Package
-The package stage executes immediately after the archive stage. It takes the build output and packages everything into a single file for simple distribution.
+The package stage executes immediately after the build stage. It takes the build output and packages everything into a single file for simple distribution.
 
 ### Definition
 To define an archive stage, add a package table to `build.toml`.
@@ -327,3 +301,29 @@ dependencies = ['pkg1', 'pkg2']
 
 ### Notes
 If no package stage is defined in `build.toml` this stage will not be added to the pipeline. If a package stage is defined, an archive stage must also be defined.
+
+## Archive
+The archive stage executes immediately after the package stage. During this stage, the output of the build and package stages is copied to a more permanent location so it can be consumed later.
+
+### Definition
+To define an archive stage, add an archive table to `build.toml`.
+
+`[archive]`
+
+#### Supported Keys
+Key | Description | Required
+-|-|-
+`build_output_dir`| top-level directory containing all build output | **YES**
+`archive_location`| absolute path to location where `build_output_dir` will be copied* | **YES**
+
+*If any __Build__ step contains an `output_libraries` key, only the output libraries will be copied to `archive_location`.
+
+#### Example
+```
+[archive]
+build_output_dir = 'Built'
+archive_location = 'C:\MyCustomDevice'
+```
+
+### Notes
+If any **Build** step contains an `output_libraries` key, an archive stage must exist.
