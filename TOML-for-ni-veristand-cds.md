@@ -6,6 +6,22 @@ There are two types of configuration captured in the build file:
 1. Non-stage configuration
 2. Stage configuration
 
+**Table of Contents**
+* [Non-Stage Configuration](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#non-stage-configuration)
+   * [Projects](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#projects)
+   * [Dependencies](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#dependencies)
+* [Stages](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#stages)
+   * [Steps](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#steps)
+      * [lvRunVi](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#lvrunvi)
+      * [lvBuildSpec](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#lvbuildspec)
+      * [lvBuildSpecAllTargets](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#lvbuildspecalltargets)
+      * [lvBuildAll](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#lvbuildall)
+      * [lvSetConditionalDisableSymbol](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#lvsetconditionaldisablesymbol)
+   * [Codegen](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#codegen)
+   * [Build](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#build)
+   * [Package](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#package)
+   * [Archive](https://github.com/ni-veristand-cds/commonbuild/wiki/TOML-for-ni-veristand-cds#archive)
+
 # Non-Stage Configuration
 ## Projects
 Projects is a list of LabVIEW projects containing build specs that will be used during the build.
@@ -30,7 +46,7 @@ path = 'src\support\second.lvproj'
 ```
 
 ### Notes
-If at least one project is included, the codegen stage will added to the pipeline. During codegen, each project will get a `.config` file that defines the VeriStand .Net assembly versions required to build the project for the associated VeriStand version. This keeps build information version-agnostic.
+If at least one project is included, the codegen stage will be added to the pipeline. During codegen, each project will get a `.config` file that defines the VeriStand .Net assembly versions required to build the project for the associated VeriStand version. This keeps build information version-agnostic.
 
 Projects can also be referenced by codegen and build steps as described below.
 
