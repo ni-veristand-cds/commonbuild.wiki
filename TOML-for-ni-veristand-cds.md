@@ -150,7 +150,7 @@ Execute a build spec and require the 64-bit Linux dependency libraries.
 [[build.steps]]
 name = 'Linux x64 Library'
 type = 'lvBuildSpec'
-project = '{linux64}' # assume there was a `projects.linux64` item created
+project = '{linux64}' # assume there was a 'projects.linux64' item created
 target = 'Linux 64'
 build_spec = 'Engine Release'
 dependency_target = 'linux64' # get dependencies from linux64 directory
@@ -161,7 +161,7 @@ dependency_target = 'linux64' # get dependencies from linux64 directory
 [[build.steps]]
 name = 'Pharlap Library'
 type = 'lvBuildSpec'
-project = '{pharlap}' # assume there was a `projects.pharlap` item created
+project = '{pharlap}' # assume there was a 'projects.pharlap' item created
 target = 'PXI Pharlap'
 build_spec = 'My Library'
 output_libraries = ['output.llb']
@@ -199,7 +199,7 @@ This is a little weird because there shouldn't be multiple build specs of the sa
 [[build.steps]]
 name = 'Linux x64 Libraries'
 type = 'lvBuildSpecAllTargets'
-project = '{linux64}' # assume there was a `projects.linux64` item created
+project = '{linux64}' # assume there was a 'projects.linux64' item created
 build_spec = 'Linux 64 Release'
 dependency_target = 'linux64' # get dependencies from linux64 directory
 ```
@@ -219,7 +219,7 @@ Key | Description | Required
 [[build.steps]]
 name = 'My Custom Device'
 type = 'lvBuildAll'
-project = '{first}'' # uses the value 'src\first.lvproj' from the example in the Projects section of this document
+project = '{first}' # uses the value 'src\first.lvproj' from the example in the Projects section of this document
 ```
 
 ---
@@ -232,20 +232,26 @@ Key | Description | Required
 -|-|-
 `project` | reference to the project table in the projects section of `build.toml`  | **YES**
 `symbol` | symbol to be set  | **YES**
-`value` | desired value of `symbol`  | **YES**
+`condition` | expression to determine which value is chosen for `symbol | **YES**
+`true_value` | desired value of `symbol` when `condition` evaluates to TRUE | **YES**
+`false_value` | desired value of `symbol` when `condition` evaluates to FALSE | **YES**
 
 ###### Example
 ```
 [[codegen.steps]]
 name = 'Set Conditional Disable''
 type = 'lvSetConditionalDisableSymbol'
-project = '{first}'' # uses the value 'src\first.lvproj' from the example in the Projects section of this document
+project = '{first}' # uses the value 'src\first.lvproj' from the example in the Projects section of this document
 symbol = 'My Symbol'
-value = 'MyValue'
+condition = 'lvVersion < 2017'
+true_value = '2017 or later'
+false_value = '2016 or earlier'
 ```
 
 ###### Notes
 The symbol must already exist in the project. This step will not create a new disable symbol.
+
+`condition` may only use comparison with `lvVersion` currently. The supported operators are `<` `<=` `>` `>=` `==`, and `!=`.
 
 ---
 
